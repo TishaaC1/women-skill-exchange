@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>SkillSister</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+<div class="logo">
+💜 SkillSister
+</div>
+
+<ul class="nav-links">
+<li><a href="#home">Home</a></li>
+<li><a href="#explore">Explore</a></li>
+<li><a href="#share">Share Skill</a></li>
+<li><a href="#about">About</a></li>
+</ul>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+<div class="slider">
+
+<img src="images/slide1.jpg" class="slide active">
+<img src="images/slide2.jpg" class="slide">
+<img src="images/slide3.jpg" class="slide">
+<img src="images/slide4.jpg" class="slide">
+
+</div>
+
+<div class="hero-text">
+
+<h1>Learn. Teach. Empower.</h1>
+
+<p>A platform where women exchange skills and grow together.</p>
+
+<div class="hero-buttons">
+
+<a href="#explore" class="primary">Start Learning</a>
+<a href="#share" class="secondary">Share Your Skill</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="explore" class="skills">
+
+<h2>Explore Skills</h2>
+
+<div class="skill-container">
+
+<div class="skill-card">
+<h3>Programming</h3>
+<p>Learn coding from other women developers.</p>
+</div>
+
+<div class="skill-card">
+<h3>Design</h3>
+<p>Exchange UI/UX and graphic design skills.</p>
+</div>
+
+<div class="skill-card">
+<h3>Business</h3>
+<p>Learn entrepreneurship and startup skills.</p>
+</div>
+
+<div class="skill-card">
+<h3>Languages</h3>
+<p>Practice and teach languages.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="share" class="share-skill">
+
+<h2>Share Your Skill</h2>
+
+<form class="skill-form" id="skillForm">
+
+<input type="text" id="name" placeholder="Your Name" required>
+
+<input type="text" id="teach" placeholder="Skill You Can Teach" required>
+
+<input type="text" id="learn" placeholder="Skill You Want to Learn" required>
+
+<button type="submit">Submit</button>
+
+</form>
+
+</section>
+
+<section class="skill-list">
+
+<h2>Community Skills</h2>
+
+<div id="skillDisplay" class="skill-container"></div>
+
+</section>
+
+
+<!-- SKILLS SECTION -->
+
+<section class="skills" id="explore">
+
+<h2>Popular Skills</h2>
+
+<div class="skill-container">
+
+<div class="skill-card">
+<h3>Programming</h3>
+<p>Learn coding from other women developers.</p>
+</div>
+
+<div class="skill-card">
+<h3>Design</h3>
+<p>Exchange UI/UX and graphic design skills.</p>
+</div>
+
+<div class="skill-card">
+<h3>Business</h3>
+<p>Learn entrepreneurship and startup skills.</p>
+</div>
+
+<div class="skill-card">
+<h3>Languages</h3>
+<p>Practice and teach languages.</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="about" class="about">
+
+<h2>About SkillSister</h2>
+
+<p>
+SkillSister is a platform where women can teach, learn, and exchange skills with each other.
+Our goal is to empower women through knowledge sharing and community learning.
+</p>
+
+</section>
+<!-- FOOTER -->
+<section class="testimonials">
+
+<h2>What Women Are Saying</h2>
+
+<div class="testimonial-container">
+
+<div class="testimonial-card">
+<p>"SkillSister helped me learn Python from another woman developer!"</p>
+<h4>— Ananya</h4>
+</div>
+
+<div class="testimonial-card">
+<p>"I taught graphic design and learned data analytics in return."</p>
+<h4>— Riya</h4>
+</div>
+
+<div class="testimonial-card">
+<p>"This platform makes learning collaborative and empowering."</p>
+<h4>— Meera</h4>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 SkillSister</p>
+<p>Empowering women through knowledge sharing</p>
+
+</footer>
+
+
+<script>
+
+const form = document.getElementById("skillForm");
+const skillDisplay = document.getElementById("skillDisplay");
+
+let skills = JSON.parse(localStorage.getItem("skills")) || [];
+
+function displaySkills(){
+skillDisplay.innerHTML = "";
+
+skills.forEach(skill => {
+
+const card = document.createElement("div");
+card.className = "skill-card";
+
+card.innerHTML = `
+<h3>${skill.name}</h3>
+<p><strong>Can Teach:</strong> ${skill.teach}</p>
+<p><strong>Wants to Learn:</strong> ${skill.learn}</p>
+`;
+
+skillDisplay.appendChild(card);
+
+});
+}
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const name = document.getElementById("name").value;
+const teach = document.getElementById("teach").value;
+const learn = document.getElementById("learn").value;
+
+const newSkill = {name, teach, learn};
+
+skills.push(newSkill);
+
+localStorage.setItem("skills", JSON.stringify(skills));
+
+displaySkills();
+
+form.reset();
+
+});
+
+displaySkills();
+
+/* HERO SLIDESHOW */
+
+let slides = document.querySelectorAll(".slide");
+let index = 0;
+
+function changeSlide(){
+
+slides[index].classList.remove("active");
+
+index = (index + 1) % slides.length;
+
+slides[index].classList.add("active");
+
+}
+
+setInterval(changeSlide, 2000);
+
+
+/* BACK TO TOP BUTTON */
+
+let topBtn = document.getElementById("topBtn");
+
+window.onscroll = function(){
+if(document.documentElement.scrollTop > 200){
+topBtn.style.display = "block";
+}else{
+topBtn.style.display = "none";
+}
+};
+
+topBtn.onclick = function(){
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+};
+
+
+
+</script>
+<button id="topBtn">↑</button>
+
+
+</body>
+</html>
